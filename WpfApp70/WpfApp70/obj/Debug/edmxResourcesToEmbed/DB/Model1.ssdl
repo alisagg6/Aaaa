@@ -1,0 +1,237 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище Oboi1Model" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Edinica">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Nazv" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="KolNaSrladt">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Kolsklad" Type="float" />
+  </EntityType>
+  <EntityType Name="Kolvovup">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Kol" Type="int" />
+  </EntityType>
+  <EntityType Name="Material">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Id_Typematerial" Type="int" />
+    <Property Name="Sena" Type="float" />
+    <Property Name="Id_Kolnasklade" Type="int" />
+    <Property Name="Id_minKol" Type="int" />
+    <Property Name="Id_Kolvup" Type="int" />
+    <Property Name="Id_edinica" Type="int" />
+  </EntityType>
+  <EntityType Name="MinKol">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MinKol" Type="float" />
+  </EntityType>
+  <EntityType Name="ProductMaterial">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Id_Product" Type="int" />
+    <Property Name="Id_Material" Type="int" />
+    <Property Name="Kolvo_material" Type="float" />
+  </EntityType>
+  <EntityType Name="Products">
+    <Key>
+      <PropertyRef Name="Id_Products" />
+    </Key>
+    <Property Name="Id_Products" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Id_TypeProducts" Type="int" />
+    <Property Name="Nazv" Type="nvarchar" MaxLength="50" />
+    <Property Name="Articul" Type="nvarchar" MaxLength="50" />
+    <Property Name="MinStoim" Type="float" />
+    <Property Name="Id_Shirina" Type="int" />
+  </EntityType>
+  <EntityType Name="Shirina">
+    <Key>
+      <PropertyRef Name="Id_Shirina" />
+    </Key>
+    <Property Name="Id_Shirina" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Shirina" Type="float" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="TypeMaterial">
+    <Key>
+      <PropertyRef Name="Id_TypeMateria" />
+    </Key>
+    <Property Name="Id_TypeMateria" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Nazv" Type="nvarchar" MaxLength="50" />
+    <Property Name="Procent" Type="float" />
+  </EntityType>
+  <EntityType Name="TypeProduct">
+    <Key>
+      <PropertyRef Name="Id_TypeProduct" />
+    </Key>
+    <Property Name="Id_TypeProduct" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Nazv" Type="nvarchar" MaxLength="50" />
+    <Property Name="Koeff" Type="float" />
+  </EntityType>
+  <Association Name="FK_Material_Edinica">
+    <End Role="Edinica" Type="Self.Edinica" Multiplicity="0..1" />
+    <End Role="Material" Type="Self.Material" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Edinica">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Material">
+        <PropertyRef Name="Id_edinica" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Material_KolNaSrladt">
+    <End Role="KolNaSrladt" Type="Self.KolNaSrladt" Multiplicity="0..1" />
+    <End Role="Material" Type="Self.Material" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KolNaSrladt">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Material">
+        <PropertyRef Name="Id_Kolnasklade" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Material_Kolvovup">
+    <End Role="Kolvovup" Type="Self.Kolvovup" Multiplicity="0..1" />
+    <End Role="Material" Type="Self.Material" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Kolvovup">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Material">
+        <PropertyRef Name="Id_Kolvup" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Material_MinKol">
+    <End Role="MinKol" Type="Self.MinKol" Multiplicity="0..1" />
+    <End Role="Material" Type="Self.Material" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="MinKol">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Material">
+        <PropertyRef Name="Id_minKol" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Material_TypeMaterial">
+    <End Role="TypeMaterial" Type="Self.TypeMaterial" Multiplicity="0..1" />
+    <End Role="Material" Type="Self.Material" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TypeMaterial">
+        <PropertyRef Name="Id_TypeMateria" />
+      </Principal>
+      <Dependent Role="Material">
+        <PropertyRef Name="Id_Typematerial" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_ProductMaterial_Material">
+    <End Role="Material" Type="Self.Material" Multiplicity="0..1" />
+    <End Role="ProductMaterial" Type="Self.ProductMaterial" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Material">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="ProductMaterial">
+        <PropertyRef Name="Id_Material" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Products_Shirina">
+    <End Role="Shirina" Type="Self.Shirina" Multiplicity="0..1" />
+    <End Role="Products" Type="Self.Products" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Shirina">
+        <PropertyRef Name="Id_Shirina" />
+      </Principal>
+      <Dependent Role="Products">
+        <PropertyRef Name="Id_Shirina" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Products_TypeProduct">
+    <End Role="TypeProduct" Type="Self.TypeProduct" Multiplicity="0..1" />
+    <End Role="Products" Type="Self.Products" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="TypeProduct">
+        <PropertyRef Name="Id_TypeProduct" />
+      </Principal>
+      <Dependent Role="Products">
+        <PropertyRef Name="Id_TypeProducts" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище Oboi1ModelContainer">
+    <EntitySet Name="Edinica" EntityType="Self.Edinica" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="KolNaSrladt" EntityType="Self.KolNaSrladt" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Kolvovup" EntityType="Self.Kolvovup" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Material" EntityType="Self.Material" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="MinKol" EntityType="Self.MinKol" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ProductMaterial" EntityType="Self.ProductMaterial" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Products" EntityType="Self.Products" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Shirina" EntityType="Self.Shirina" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TypeMaterial" EntityType="Self.TypeMaterial" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="TypeProduct" EntityType="Self.TypeProduct" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Material_Edinica" Association="Self.FK_Material_Edinica">
+      <End Role="Edinica" EntitySet="Edinica" />
+      <End Role="Material" EntitySet="Material" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Material_KolNaSrladt" Association="Self.FK_Material_KolNaSrladt">
+      <End Role="KolNaSrladt" EntitySet="KolNaSrladt" />
+      <End Role="Material" EntitySet="Material" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Material_Kolvovup" Association="Self.FK_Material_Kolvovup">
+      <End Role="Kolvovup" EntitySet="Kolvovup" />
+      <End Role="Material" EntitySet="Material" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Material_MinKol" Association="Self.FK_Material_MinKol">
+      <End Role="MinKol" EntitySet="MinKol" />
+      <End Role="Material" EntitySet="Material" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Material_TypeMaterial" Association="Self.FK_Material_TypeMaterial">
+      <End Role="TypeMaterial" EntitySet="TypeMaterial" />
+      <End Role="Material" EntitySet="Material" />
+    </AssociationSet>
+    <AssociationSet Name="FK_ProductMaterial_Material" Association="Self.FK_ProductMaterial_Material">
+      <End Role="Material" EntitySet="Material" />
+      <End Role="ProductMaterial" EntitySet="ProductMaterial" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Products_Shirina" Association="Self.FK_Products_Shirina">
+      <End Role="Shirina" EntitySet="Shirina" />
+      <End Role="Products" EntitySet="Products" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Products_TypeProduct" Association="Self.FK_Products_TypeProduct">
+      <End Role="TypeProduct" EntitySet="TypeProduct" />
+      <End Role="Products" EntitySet="Products" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
